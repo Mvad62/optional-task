@@ -4,6 +4,8 @@ import lombok.SneakyThrows;
 import ru.liga.domain.Island;
 import ru.liga.repository.IslandRepository;
 
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Optional;
 
@@ -17,6 +19,7 @@ public class Fairytale {
 
     @SneakyThrows
     public static void main(String[] args) {
+        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         System.out.println("""
                  Баба-яга накормила его, напоила, выпарила в бане.
                  Тогда царевич рассказал ей, что ищет свою жену - Василису Премудрую.
