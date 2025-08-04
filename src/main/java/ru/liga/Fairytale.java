@@ -16,30 +16,32 @@ import java.util.Optional;
 public class Fairytale {
 
     public static List<Island> ISLANDS = new IslandRepository().findAll();
+    private static final String TRY_AGAIN_TEXT = "Будем искать дальше...";
+    private static final String INTRODUCTION_TEXT = """
+             Баба-яга накормила его, напоила, выпарила в бане.
+             Тогда царевич рассказал ей, что ищет свою жену - Василису Премудрую.
+             - А, знаю! - сказала Баба-яга, -Она теперь у Кощея Бессмертного.
+             Трудно ее достать, нелегко с Кощеем сладить.
+             Ну уж так и быть, скажу я тебе, где спрятана смерть Кощеева.
+             Смерть его на конце иглы, та игла в яйце, то яйцо в утке, та утка в зайце, тот заяц в сундуке, а сундук стоит на высоком дубу и тот дуб Кощей, как свой глаз, бережет.
+            """;
+    private static final long SEARCH_DELAY_MS = 1000;
 
     @SneakyThrows
     public static void main(String[] args) {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
-        System.out.println("""
-                 Баба-яга накормила его, напоила, выпарила в бане.
-                 Тогда царевич рассказал ей, что ищет свою жену - Василису Премудрую.
-                 - А, знаю! - сказала Баба-яга, -Она теперь у Кощея Бессмертного.
-                 Трудно ее достать, нелегко с Кощеем сладить.
-                 Ну уж так и быть, скажу я тебе, где спрятана смерть Кощеева.
-                 Смерть его на конце иглы, та игла в яйце, то яйцо в утке, та утка в зайце, тот заяц в сундуке, а сундук стоит на высоком дубу и тот дуб Кощей, как свой глаз, бережет.
-                """);
+
+        System.out.println(INTRODUCTION_TEXT);
 
         for (Island island : ISLANDS) {
 
             System.out.println();
-            Thread.sleep(1000);
+            Thread.sleep(SEARCH_DELAY_MS);
 
-            if(findKoscheyDeath(island).isPresent()) {
-                System.out.println(island.getOak().getChest().getHare().getDuck().getEgg().getNeedle().getDeath().toString());
-            }
-            else {
-                printTryAgain();
-            }
+            findKoscheyDeath(island).ifPresentOrElse(
+                    System.out::println,
+                    Fairytale::printTryAgain
+            );
         }
     }
 
@@ -55,7 +57,7 @@ public class Fairytale {
     }
 
     private static void printTryAgain() {
-        System.out.println("Будем искать дальше...");
+        System.out.println(TRY_AGAIN_TEXT);
     }
 
 }
