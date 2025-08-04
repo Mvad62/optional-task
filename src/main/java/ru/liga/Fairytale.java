@@ -34,13 +34,24 @@ public class Fairytale {
             System.out.println();
             Thread.sleep(1000);
 
-            //TODO: implement me
+            if(findKoscheyDeath(island).isPresent()) {
+                System.out.println(island.getOak().getChest().getHare().getDuck().getEgg().getNeedle().getDeath().toString());
+            }
+            else {
+                printTryAgain();
+            }
         }
     }
 
     private static Optional<Island.Oak.Chest.Hare.Duck.Egg.Needle.Death> findKoscheyDeath(Island island) {
-        //TODO: implement me
-        return null;
+        return Optional.ofNullable(island)
+                .map(Island::getOak)
+                .map(Island.Oak::getChest)
+                .map(Island.Oak.Chest::getHare)
+                .map(Island.Oak.Chest.Hare::getDuck)
+                .map(Island.Oak.Chest.Hare.Duck::getEgg)
+                .map(Island.Oak.Chest.Hare.Duck.Egg::getNeedle)
+                .map(Island.Oak.Chest.Hare.Duck.Egg.Needle::getDeath);
     }
 
     private static void printTryAgain() {
